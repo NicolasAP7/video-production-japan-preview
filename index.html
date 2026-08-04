@@ -59,9 +59,9 @@
         >
         <div class="hero__shade"></div>
         <div class="hero__content page-shell">
-          <h1 id="hero-title">Bring Your Vision<br>to Japan.</h1>
-          <p>Your vision may begin anywhere. We make it possible in Japan.</p>
-          <a class="button button--light" href="#contact">
+          <h1 id="hero-title" class="line-reveal-group"><span>Bring Your Vision</span><span>to Japan.</span></h1>
+          <p class="reveal reveal-up" data-delay="180">Your vision may begin anywhere. We make it possible in Japan.</p>
+          <a class="button button--light reveal reveal-up hero__button" href="#contact" data-delay="300">
             <span>Start a Project</span>
             <span aria-hidden="true">↘</span>
           </a>
@@ -75,13 +75,13 @@
       <section class="about section section--ivory" id="about" aria-labelledby="about-title">
         <div class="page-shell">
           <div class="section-intro section-intro--split">
-            <p class="eyebrow">Based in Japan · Working internationally</p>
+            <p class="eyebrow reveal reveal-left">Based in Japan · Working internationally</p>
             <div>
-              <h2 id="about-title">A More Personal<br>Way to Produce.</h2>
+              <h2 id="about-title" class="line-reveal-group"><span>A More Personal</span><span>Way to Produce.</span></h2>
               <div class="body-copy body-copy--wide">
-                <p>We are not a large production structure where projects pass through multiple departments.</p>
-                <p>Our approach is direct and collaborative.</p>
-                <p>
+                <p class="reveal reveal-up">We are not a large production structure where projects pass through multiple departments.</p>
+                <p class="reveal reveal-up" data-delay="80">Our approach is direct and collaborative.</p>
+                <p class="reveal reveal-up" data-delay="160">
                   You remain in close contact with the people managing your production. We listen carefully,
                   respond quickly, and build the team and workflow around your creative direction, schedule,
                   and budget.
@@ -91,55 +91,58 @@
           </div>
 
           <div class="about-gallery">
-            <figure class="about-gallery__large">
-              <img
-                src="assets/images/approach1.png"
-                alt="A production team reviewing a shot together on location in Japan"
-                width="1672"
-                height="941"
-                loading="lazy"
-              >
+            <figure class="about-gallery__large reveal-mask reveal-mask--horizontal">
+              <div class="image-parallax" data-parallax="0.06" data-parallax-limit="18">
+                <img
+                  src="assets/images/approach1.png"
+                  alt="A production team reviewing a shot together on location in Japan"
+                  width="1672"
+                  height="941"
+                >
+              </div>
             </figure>
-            <figure class="about-gallery__small about-gallery__small--top">
-              <img
-                src="assets/images/approach2.png"
-                alt="Crew members collaborating closely during a video production"
-                width="1672"
-                height="941"
-                loading="lazy"
-              >
+            <figure class="about-gallery__small about-gallery__small--top reveal-mask reveal-mask--vertical" data-delay="120">
+              <div class="image-parallax" data-parallax="-0.04" data-parallax-limit="12">
+                <img
+                  src="assets/images/approach2.png"
+                  alt="Crew members collaborating closely during a video production"
+                  width="1672"
+                  height="941"
+                >
+              </div>
             </figure>
-            <figure class="about-gallery__small about-gallery__small--bottom">
-              <img
-                src="assets/images/approach3.png"
-                alt="Filmmakers preparing camera equipment for a shoot in Japan"
-                width="1672"
-                height="941"
-                loading="lazy"
-              >
+            <figure class="about-gallery__small about-gallery__small--bottom reveal-mask reveal-mask--vertical" data-delay="240">
+              <div class="image-parallax" data-parallax="0.035" data-parallax-limit="16">
+                <img
+                  src="assets/images/approach3.png"
+                  alt="Filmmakers preparing camera equipment for a shoot in Japan"
+                  width="1672"
+                  height="941"
+                >
+              </div>
             </figure>
           </div>
 
-          <div class="principles" aria-label="Our working principles">
-            <p><span>01</span>Fewer layers.</p>
-            <p><span>02</span>Clearer communication.</p>
-            <p><span>03</span>More attention to your project.</p>
+          <div class="principles stagger-group" aria-label="Our working principles">
+            <p class="reveal reveal-up"><span>01</span>Fewer layers.</p>
+            <p class="reveal reveal-up"><span>02</span>Clearer communication.</p>
+            <p class="reveal reveal-up"><span>03</span>More attention to your project.</p>
           </div>
         </div>
       </section>
 
       <section class="approach section" id="approach" aria-labelledby="approach-title">
         <div class="page-shell approach__layout">
-          <p class="eyebrow eyebrow--light">A clear path forward</p>
+          <p class="eyebrow eyebrow--light reveal reveal-left">A clear path forward</p>
           <div class="approach__content">
-            <h2 id="approach-title">Filming in Japan<br>Should Feel Simple.</h2>
+            <h2 id="approach-title" class="line-reveal-group"><span>Filming in Japan</span><span>Should Feel Simple.</span></h2>
             <div class="approach__copy">
-              <p>
+              <p class="reveal reveal-up">
                 Producing in another country can involve unfamiliar systems, multiple suppliers, language
                 barriers, and complicated logistics.
               </p>
-              <p class="approach__emphasis">We make the process easier.</p>
-              <p>
+              <p class="approach__emphasis reveal reveal-left" data-delay="100">We make the process easier.</p>
+              <p class="reveal reveal-up" data-delay="160">
                 You work directly with a dedicated team that understands your project, communicates clearly,
                 and coordinates every detail from the first conversation to final delivery.
               </p>
@@ -151,17 +154,17 @@
       <section class="services section section--ivory" id="services" aria-labelledby="services-title">
         <div class="page-shell">
           <div class="section-heading">
-            <p class="eyebrow">Production support across Japan</p>
-            <h2 id="services-title">One Partner.<br>The Right Solution.</h2>
+            <p class="eyebrow reveal reveal-left">Production support across Japan</p>
+            <h2 id="services-title" class="line-reveal-group"><span>One Partner.</span><span>The Right Solution.</span></h2>
           </div>
 
-          <div class="services-grid">
-            <article class="service">
+          <div class="services-grid stagger-group">
+            <article class="service reveal reveal-up">
               <p class="service__number">01</p>
               <h3>Production Coordination</h3>
               <p>Planning, budgeting, scheduling, permits, transportation, accommodation, and on-site support.</p>
             </article>
-            <article class="service">
+            <article class="service reveal reveal-up">
               <p class="service__number">02</p>
               <h3>Crew and Equipment</h3>
               <p>
@@ -169,7 +172,7 @@
                 professional equipment.
               </p>
             </article>
-            <article class="service">
+            <article class="service reveal reveal-up">
               <p class="service__number">03</p>
               <h3>Locations and Studios</h3>
               <p>
@@ -177,7 +180,7 @@
                 throughout Japan.
               </p>
             </article>
-            <article class="service">
+            <article class="service reveal reveal-up">
               <p class="service__number">04</p>
               <h3>Casting and Talent</h3>
               <p>
@@ -185,7 +188,7 @@
                 talent.
               </p>
             </article>
-            <article class="service">
+            <article class="service reveal reveal-up">
               <p class="service__number">05</p>
               <h3>Bilingual Production Support</h3>
               <p>
@@ -193,7 +196,7 @@
                 between overseas clients and Japanese teams.
               </p>
             </article>
-            <article class="service">
+            <article class="service reveal reveal-up">
               <p class="service__number">06</p>
               <h3>Post-Production and Sound</h3>
               <p>
@@ -208,27 +211,27 @@
       <section class="process section" id="work" aria-labelledby="process-title">
         <div class="page-shell">
           <div class="process__heading">
-            <p class="eyebrow eyebrow--light">From brief to delivery</p>
-            <h2 id="process-title">How We Work</h2>
+            <p class="eyebrow eyebrow--light reveal reveal-left">From brief to delivery</p>
+            <h2 id="process-title" class="line-reveal-group"><span>How We Work</span></h2>
           </div>
 
-          <ol class="process-steps">
-            <li>
+          <ol class="process-steps stagger-group">
+            <li class="reveal reveal-up">
               <span class="process-steps__number">01</span>
               <h3>Tell Us About Your Project</h3>
               <p>Share your brief, treatment, references, schedule, and estimated budget.</p>
             </li>
-            <li>
+            <li class="reveal reveal-up">
               <span class="process-steps__number">02</span>
               <h3>We Build the Right Plan</h3>
               <p>We identify the crew, locations, equipment, talent, and support required.</p>
             </li>
-            <li>
+            <li class="reveal reveal-up">
               <span class="process-steps__number">03</span>
               <h3>We Coordinate Everything in Japan</h3>
               <p>Our team manages local communication, logistics, suppliers, and production.</p>
             </li>
-            <li>
+            <li class="reveal reveal-up">
               <span class="process-steps__number">04</span>
               <h3>You Stay Close to the Process</h3>
               <p>You receive clear updates and direct communication throughout the project.</p>
@@ -237,31 +240,32 @@
         </div>
       </section>
 
-      <section class="portfolio section section--ivory" aria-labelledby="portfolio-title">
+      <section class="portfolio section section--ivory" aria-labelledby="portfolio-title" data-nav-section="work">
         <div class="page-shell">
           <div class="portfolio__intro">
             <div>
-              <p class="eyebrow">Selected work</p>
-              <h2 id="portfolio-title">Work Made Possible<br>Through Collaboration.</h2>
+              <p class="eyebrow reveal reveal-left">Selected work</p>
+              <h2 id="portfolio-title" class="line-reveal-group"><span>Work Made Possible</span><span>Through Collaboration.</span></h2>
             </div>
-            <p>
+            <p class="reveal reveal-up">
               A selection of projects by the producers, directors, cinematographers, and creative
               professionals within our network.
             </p>
           </div>
 
-          <p class="portfolio__notice">Temporary reference projects for presentation purposes.</p>
+          <p class="portfolio__notice reveal reveal-up">Temporary reference projects for presentation purposes.</p>
 
           <div class="project-grid">
-            <article class="project project--featured">
-              <figure class="project__image">
-                <img
-                  src="assets/images/project01.png"
-                  alt="A cinematic night scene from the Tokyo After Dark commercial"
-                  width="1672"
-                  height="941"
-                  loading="lazy"
-                >
+            <article class="project project--featured reveal reveal-up">
+              <figure class="project__image reveal-mask">
+                <div class="image-parallax" data-parallax="0.045" data-parallax-limit="18">
+                  <img
+                    src="assets/images/project01.png"
+                    alt="A cinematic night scene from the Tokyo After Dark commercial"
+                    width="1672"
+                    height="941"
+                  >
+                </div>
               </figure>
               <div class="project__heading">
                 <h3>Tokyo After Dark</h3>
@@ -275,15 +279,16 @@
             </article>
 
             <div class="project-grid__supporting">
-              <article class="project">
-                <figure class="project__image">
-                  <img
-                    src="assets/images/project02.png"
-                    alt="An artisan at work in The Hands Behind the Craft documentary"
-                    width="1672"
-                    height="941"
-                    loading="lazy"
-                  >
+              <article class="project reveal reveal-up" data-delay="120">
+                <figure class="project__image reveal-mask" data-delay="120">
+                  <div class="image-parallax" data-parallax="-0.035" data-parallax-limit="14">
+                    <img
+                      src="assets/images/project02.png"
+                      alt="An artisan at work in The Hands Behind the Craft documentary"
+                      width="1672"
+                      height="941"
+                    >
+                  </div>
                 </figure>
                 <div class="project__heading">
                   <h3>The Hands Behind the Craft</h3>
@@ -296,15 +301,16 @@
                 </dl>
               </article>
 
-              <article class="project">
-                <figure class="project__image">
-                  <img
-                    src="assets/images/project03.png"
-                    alt="A neon-lit performance scene from the Neon Distance music video"
-                    width="1672"
-                    height="941"
-                    loading="lazy"
-                  >
+              <article class="project reveal reveal-up" data-delay="240">
+                <figure class="project__image reveal-mask" data-delay="240">
+                  <div class="image-parallax" data-parallax="0.035" data-parallax-limit="14">
+                    <img
+                      src="assets/images/project03.png"
+                      alt="A neon-lit performance scene from the Neon Distance music video"
+                      width="1672"
+                      height="941"
+                    >
+                  </div>
                 </figure>
                 <div class="project__heading">
                   <h3>Neon Distance</h3>
@@ -326,11 +332,11 @@
 
       <section class="contact section" id="contact" aria-labelledby="contact-title">
         <div class="page-shell contact__inner">
-          <p class="eyebrow eyebrow--light">Let’s make something remarkable</p>
-          <h2 id="contact-title">Ready to Bring Your<br>Vision to Japan?</h2>
-          <p>Tell us what you are planning.<br>We will help you find the right way to produce it.</p>
+          <p class="eyebrow eyebrow--light reveal reveal-left">Let’s make something remarkable</p>
+          <h2 id="contact-title" class="line-reveal-group"><span>Ready to Bring Your</span><span>Vision to Japan?</span></h2>
+          <p class="reveal reveal-up" data-delay="120">Tell us what you are planning.<br>We will help you find the right way to produce it.</p>
           <!-- Replace this email address with the final project contact address when ready. -->
-          <a class="button button--light button--large" href="mailto:info@latinafortis.com">
+          <a class="button button--light button--large reveal reveal-up" href="mailto:info@latinafortis.com" data-delay="220">
             <span>Start a Project</span>
             <span aria-hidden="true">↗</span>
           </a>
@@ -340,24 +346,24 @@
       <section class="beyond section section--ivory" aria-labelledby="beyond-title">
         <div class="page-shell beyond__layout">
           <div>
-            <p class="eyebrow">Additional support</p>
-            <h2 id="beyond-title">More Than Filming.</h2>
-            <p class="beyond__intro">
+            <p class="eyebrow reveal reveal-left">Additional support</p>
+            <h2 id="beyond-title" class="line-reveal-group"><span>More Than Filming.</span></h2>
+            <p class="beyond__intro reveal reveal-up">
               Through Latina Fortis and our trusted partners, we can support your project beyond the shoot
               with:
             </p>
           </div>
           <div>
-            <ul class="capabilities">
-              <li>Translation and localization</li>
-              <li>Recording studios</li>
-              <li>Voice-over and ADR</li>
-              <li>Music production</li>
-              <li>Sound editing and mixing</li>
-              <li>Multilingual casting</li>
-              <li>Subtitling and final delivery</li>
+            <ul class="capabilities stagger-group">
+              <li class="reveal reveal-up">Translation and localization</li>
+              <li class="reveal reveal-up">Recording studios</li>
+              <li class="reveal reveal-up">Voice-over and ADR</li>
+              <li class="reveal reveal-up">Music production</li>
+              <li class="reveal reveal-up">Sound editing and mixing</li>
+              <li class="reveal reveal-up">Multilingual casting</li>
+              <li class="reveal reveal-up">Subtitling and final delivery</li>
             </ul>
-            <p class="beyond__closing">
+            <p class="beyond__closing reveal reveal-up" data-delay="180">
               One local partner can support the project from preparation through completion.
             </p>
           </div>
@@ -365,7 +371,7 @@
       </section>
     </main>
 
-    <footer class="site-footer">
+    <footer class="site-footer reveal reveal-up">
       <div class="page-shell">
         <div class="site-footer__top">
           <a class="site-footer__brand" href="#top" aria-label="Video Production Japan, back to top">
