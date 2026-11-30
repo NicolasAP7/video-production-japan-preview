@@ -19,9 +19,13 @@
     const currentYear = document.querySelector("[data-current-year]");
     const hero = document.querySelector(".hero");
     const heroImage = document.querySelector(".hero__image");
+    const heroVideo = document.querySelector("[data-hero-video]");
     const heroShade = document.querySelector(".hero__shade");
     const parallaxItems = [...document.querySelectorAll("[data-parallax]")];
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const desktopHeroVideo = window.matchMedia("(min-width: 768px)");
+    const projectPlayButtons = [...document.querySelectorAll(".project__play")];
+    let activeProjectVideo = null;
     const revealItems = [
       ...new Set(
         document.querySelectorAll(
@@ -53,6 +57,83 @@
 
     const revealAll = () => {
       revealItems.forEach((item) => item.classList.add("is-visible"));
+    };
+
+    const syncHeroVideo = () => {
+      if (!heroVideo) {
+        return;
+      }
+
+      if (reduceMotion.matches) {
+        heroVideo.pause();
+        heroVideo.removeAttribute("src");
+        heroVideo.load();
+        return;
+      }
+
+      const nextSource = desktopHeroVideo.matches
+        ? "./assets/videos/video_reel2.mp4"
+        : "./assets/videos/video_reel_mobile2.mp4";
+
+      if (heroVideo.getAttribute("src") !== nextSource) {
+        heroVideo.pause();
+        heroVideo.setAttribute("src", nextSource);
+        heroVideo.load();
+      }
+
+      const playback = heroVideo.play();
+      playback?.catch(() => {
+        // The poster and underlying Hero image remain visible if autoplay is unavailable.
+      });
+    };
+
+    const resetProjectVideo = (video) => {
+      const media = video.closest(".project__image");
+      const playButton = media?.querySelector(".project__play");
+
+      video.pause();
+      video.controls = false;
+      video.removeAttribute("src");
+      video.load();
+      media?.classList.remove("is-playing");
+      if (playButton) {
+        playButton.hidden = false;
+      }
+      if (activeProjectVideo === video) {
+        activeProjectVideo = null;
+      }
+    };
+
+    const playProjectVideo = (playButton) => {
+      const project = playButton.closest(".project");
+      const media = playButton.closest(".project__image");
+      const video = media?.querySelector(".project__video");
+
+      if (!project || !media || !video) {
+        return;
+      }
+
+      if (activeProjectVideo && activeProjectVideo !== video) {
+        activeProjectVideo.pause();
+      }
+
+      const nextSource = desktopHeroVideo.matches
+        ? project.dataset.videoDesktop
+        : project.dataset.videoMobile;
+
+      if (!nextSource) {
+        return;
+      }
+
+      activeProjectVideo = video;
+      playButton.hidden = true;
+      media.classList.add("is-playing");
+      video.controls = true;
+      video.setAttribute("src", nextSource);
+      video.load();
+
+      const playback = video.play();
+      playback?.catch(() => resetProjectVideo(video));
     };
 
     const revealNearViewport = () => {
@@ -138,6 +219,8 @@
         const progress = Math.min(Math.max(scrollY / hero.offsetHeight, 0), 1);
         heroImage.style.setProperty("--hero-scale", String(1.05 - progress * 0.05));
         heroImage.style.setProperty("--hero-y", `${progress * 2.4}rem`);
+        heroVideo?.style.setProperty("--hero-scale", String(1.05 - progress * 0.05));
+        heroVideo?.style.setProperty("--hero-y", `${progress * 2.4}rem`);
         if (heroShade) {
           heroShade.style.opacity = String(1 - progress * 0.12);
         }
@@ -217,6 +300,10 @@
 
     window.setTimeout(revealNearViewport, 1500);
 
+    syncHeroVideo();
+    desktopHeroVideo.addEventListener("change", syncHeroVideo);
+    reduceMotion.addEventListener("change", syncHeroVideo);
+
     window.addEventListener("scroll", requestMotionUpdate, { passive: true });
     window.addEventListener("resize", () => {
       if (window.innerWidth > 768) {
@@ -227,6 +314,11 @@
 
     menuToggle?.addEventListener("click", toggleMenu);
     navigationLinks.forEach((link) => link.addEventListener("click", closeMenu));
+    projectPlayButtons.forEach((playButton) => {
+      const video = playButton.closest(".project__image")?.querySelector(".project__video");
+      playButton.addEventListener("click", () => playProjectVideo(playButton));
+      video?.addEventListener("ended", () => resetProjectVideo(video));
+    });
 
     window.addEventListener("keydown", (event) => {
       if (event.key === "Escape") {
