@@ -949,9 +949,9 @@ h2 {
   margin: clamp(2.5rem, 5vw, 4.5rem) auto 2rem;
 }
 
-#contact-title > span:first-child {
-  margin-bottom: -0.08em;
-  padding-bottom: 0.08em;
+#contact-title > span {
+  margin-bottom: -0.16em;
+  padding-bottom: 0.16em;
 }
 
 .contact__inner > p:not(.eyebrow) {
